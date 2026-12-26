@@ -1,14 +1,33 @@
-# XEN APK Ultimate 10.0
+# Xen-Apk • Ultimate 10.0
 
-PWA berbasis Vite. Jalankan npm ci, npm test, lalu npm run build. Untuk pratinjau lokal gunakan npx vite preview. API di folder api berjalan lewat Vercel Functions. Build membuat dist dan service worker dengan versi dari isi aset.
+Aplikasi web Vite dengan ilustrasi anime orisinal. Halaman awal menampilkan pintu, catatan pembuka, profil lokal, lalu pemilih musik. Pilih **Lewati intro → Tamu → Lewati musik** untuk jalur singkat. Profil dan preferensi tersimpan di browser saat ini.
 
-Menu awal membuka Tools Gateway pada slide keempat. Geser atau gunakan panah. RAT hanya memeriksa browser lokal. Profil, pendaftaran lokal, catatan dan percakapan menggunakan localStorage. Audio dibaca dari file lokal selama sesi. Untuk penggunaan pada komputer bersama hapus percakapan dan data situs setelah selesai.
+## Pengembangan
 
-Konfigurasi opsional di environment Vercel
+Gunakan Node 22 atau lebih baru. Jalankan `npm ci`, `npm test`, lalu `npm run build`. Untuk pratinjau gunakan `npx vite preview`. Fungsi di dalam `api` memerlukan runtime Vercel untuk pengujian jaringan. Vercel membangun dari branch main dengan keluaran dist. Rute aplikasi menggunakan hash.
 
-- XEN_ACCESS_KEY untuk membatasi pemakaian layanan privat. Gunakan nilai acak yang panjang. Masukkan kunci akses aplikasi ini melalui formulir saat diperlukan.
-- GROQ_API_KEY untuk chat. XEN_MODEL opsional untuk memilih model Groq.
-- TELEGRAM_BOT_TOKEN untuk verifikasi nama satu bot Telegram melalui getMe. Putus sesi hanya menghapus status koneksi lokal. Token tetap di server.
-- Berita menggunakan RSS ANTARA Teknologi. Jika feed tidak tersedia, buka tautan sumber.
+## Fitur
 
-Jangan simpan kredensial provider di browser atau di Git. Untuk pemakaian banyak pengguna, tambahkan autentikasi per pengguna dan pembatasan permintaan sebelum membagikan akses AI.
+- Beranda memuat kartu sorotan, Ocean Memory, profil, dompet lokal, panduan, musik, dan RSS ANTARA Teknologi.
+- Menu berisi tujuh modul geser. WhatsApp Web dan BotFather dibuka di situs resmi. Reaksi disalin secara manual.
+- RAT menampilkan enam pemeriksaan untuk browser ini. Pendaftaran perangkat berupa penanda lokal. Status izin dibaca menggunakan Permissions API saat tersedia.
+- Tools Gateway berisi 18 kategori. Statistik pengikut dan transaksi diisi sendiri. XENGRAM menyimpan feed dan story pribadi. Hosting menyimpan tautan proyek. Uji koneksi mengukur satu permintaan ke XEN. Web Tools menampilkan HTML dan CSS dalam iframe sandbox tanpa skrip. Video dan musik memakai file sendiri. Downloader menyediakan aset XEN. Daftar anime dan drama menyimpan episode beserta tautan tontonan yang ditambahkan pengguna.
+- Tema mendukung XEN Original dan XEN 3D Comic dengan preset, empat warna, kontrol animasi, karakter dan suara. Pengaturan memuat ekspor dan impor catatan TXT.
+- Service worker memakai versi berdasarkan isi aset. HTML, font, gambar, dan modul lokal tersedia offline setelah pemasangan. API dan situs eksternal memerlukan koneksi. Pembaruan berikutnya dapat dipasang melalui tombol Perbarui XEN.
+
+## Data dan integrasi
+
+Profil bersandi memakai Web Crypto dengan PBKDF2 dan AES-GCM. Kunci disimpan di memori sesi. Nama profil untuk pemilihan akun tersimpan di browser. Konten profil terenkripsi dan tidak bisa dipulihkan jika sandi hilang. Mode tamu memakai penyimpanan lokal tanpa enkripsi dan mempertahankan catatan dari versi sebelumnya. Ekspor catatan sebelum menghapus data situs. Audio dan video lokal tersedia selama sesi saja.
+
+Konfigurasi opsional melalui environment Vercel
+
+- XEN_ACCESS_KEY membatasi penggunaan layanan privat.
+- GROQ_API_KEY mengaktifkan chat jika kunci akses tersedia. XEN_MODEL menentukan model opsional.
+- TELEGRAM_BOT_TOKEN mengaktifkan pemeriksaan identitas satu bot Telegram via getMe jika kunci akses tersedia. Putus sesi menghapus hubungan lokal.
+- RSS memakai sumber publik. Saat sumber bermasalah aplikasi menyediakan tautan ke ANTARA.
+
+Simpan kredensial penyedia di server. Tambahkan autentikasi multi-pengguna dan pembatasan permintaan jika ingin membuka layanan privat ke publik.
+
+## Uji browser
+
+Setelah build, gunakan Python dengan Playwright dan Chromium terpasang, lalu jalankan `python tests/smoke.py`. Variabel CHROME_PATH dapat menunjuk binary Chromium lokal. Tes memakai respons API contoh, berkas audio senyap dan video sintetis lokal. Periksa layanan produksi secara terpisah.

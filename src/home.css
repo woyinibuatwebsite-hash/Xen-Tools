@@ -1,0 +1,387 @@
+#home {
+  color: white;
+}
+.billboard,
+#feed {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 23px;
+  box-shadow: 0 10px 30px #0003;
+}
+.billboard button {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  background: radial-gradient(ellipse at center, #083357, #02132e 77%);
+  color: white;
+  aspect-ratio: 1.48;
+  max-height: 335px;
+  border: 0;
+  border-radius: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+.billboard img {
+  position: absolute;
+  height: 66%;
+  max-width: 72%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 9px #02091490);
+}
+.billboard button:nth-child(2) {
+  background:
+    linear-gradient(90deg, #082c54cf, #10325370),
+    url(/ocean.webp) center 66% / cover;
+}
+.billboard button:nth-child(3) {
+  background:
+    linear-gradient(#14000544, #120000af),
+    url(/manga.webp) center/cover;
+}
+.billboard b {
+  font: 400 37px Bangers;
+  letter-spacing: 1px;
+  text-shadow: 2px 3px #061534;
+}
+.billboard button:last-child b {
+  color: #ffdc39;
+  -webkit-text-stroke: 1px black;
+}
+.heroDots {
+  margin-top: -36px;
+  position: relative;
+  margin-bottom: 20px;
+}
+.heroDots button[aria-current="true"]:before {
+  background: white;
+}
+.divider {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 5px;
+  font-weight: 900;
+  font-size: 12px;
+  margin: 18px 7px;
+}
+.divider:before,
+.divider:after {
+  content: "";
+  height: 1px;
+  flex: auto;
+  background: linear-gradient(90deg, transparent, #ffffffa1);
+}
+.divider:after {
+  transform: rotate(180deg);
+}
+.divider svg {
+  width: 17px;
+  fill: currentColor;
+}
+.adventure,
+.crewCard,
+.stripe {
+  display: block;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 9px 20px #0003;
+  border: 1px solid #ffffff66;
+}
+.adventure {
+  color: #fff5d4;
+  border: 2px solid #c39851;
+  border-radius: 13px;
+  background:
+    linear-gradient(90deg, #051f3dfa 8%, #0e3665ab),
+    url(/ocean.webp) 50% 80% / cover;
+}
+.adventure > span {
+  background: #1c2f46b5;
+  border-bottom: 1px solid #bea16680;
+  font-size: 11px;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 11px;
+}
+.adventure > span small {
+  font-size: 9px;
+}
+.adventure .bar {
+  padding: 16px 13px;
+}
+.adventure .bar > svg {
+  width: 45px;
+  height: 45px;
+  padding: 6px;
+  border-radius: 13px;
+  border: 1px solid #d4ad67;
+  color: #ffcc63;
+  background: #091b34;
+}
+.adventure b {
+  font-size: 14px;
+  font-weight: 900;
+}
+.adventure .bar small {
+  margin: 1px 0 5px;
+  color: white;
+  font-size: 11px;
+}
+.adventure strong {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-left: auto;
+  background: #fbca61;
+  color: #341a00;
+  font-size: 12px;
+  border-radius: 10px;
+  padding: 9px;
+}
+.adventure em {
+  font: 900 9px var(--body);
+  background: #0005;
+  letter-spacing: 1px;
+  border: 1px solid #fed98155;
+  border-radius: 5px;
+  margin-right: 5px;
+  padding: 2px 6px;
+}
+.crewCard {
+  padding: 20px 17px;
+  background:
+    linear-gradient(160deg, #0219396b, #09183290),
+    url(/sky.webp) center/cover;
+  border-radius: 24px;
+}
+.face,
+.avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #b4e5ff;
+  box-shadow: 0 0 0 2px #ffc559;
+  display: grid;
+  place-items: center;
+  font-size: 29px;
+  flex: none;
+  overflow: hidden;
+}
+.crewCard .bar b {
+  display: block;
+  font-weight: 900;
+  font-size: 19px;
+  max-width: 35vw;
+}
+.crewCard i {
+  color: #ffda48;
+  font-style: normal;
+}
+.net,
+.status {
+  color: #102a45;
+  padding: 4px 10px;
+  background: white;
+  font-size: 11px;
+  border-radius: 20px;
+  width: max-content;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.net {
+  margin-left: auto;
+}
+.net svg {
+  width: 15px;
+}
+.stats,
+.counts {
+  display: flex;
+  justify-content: space-evenly;
+  margin-top: 50px;
+  gap: 8px;
+}
+.stats span {
+  border: 1px solid #ffffff77;
+  backdrop-filter: blur(8px);
+  background: #091e3f55;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  flex: 1;
+}
+.stats b,
+.counts b {
+  display: block;
+  font-weight: 900;
+}
+.counts {
+  margin: 24px 0 2px;
+  text-align: center;
+}
+.counts svg {
+  box-sizing: content-box;
+  background: #07172b47;
+  border: 1px solid #fffa;
+  border-radius: 50%;
+  padding: 14px;
+}
+.stripe {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 12px 16px;
+  background: linear-gradient(105deg, #107266, #009980);
+  margin-bottom: 11px;
+}
+.stripe + button {
+  background: linear-gradient(110deg, #123963, #0a5e88);
+}
+.stripe svg:first-child {
+  width: 38px;
+  height: 38px;
+  background: #ffffff24;
+  border-radius: 9px;
+  padding: 9px;
+  color: #89fce9;
+}
+.stripe svg:last-child {
+  margin-left: auto;
+}
+.stripe small {
+  font-size: 11px;
+}
+.homeGrid {
+  margin-top: 16px;
+}
+.homeGrid button {
+  position: relative;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(110deg, #1269ae, #0c3f60);
+  color: white;
+  min-height: 105px;
+  border: 1px solid #ffffff52;
+  box-shadow: 0 6px 12px #0004;
+  font-size: 13px;
+  font-weight: 900;
+}
+.homeGrid button:nth-child(2) {
+  background: linear-gradient(110deg, #671490, #541275);
+}
+.homeGrid button:nth-child(3) {
+  background: linear-gradient(110deg, #045837, #022819);
+}
+.homeGrid button:nth-child(4) {
+  background: linear-gradient(110deg, #0953a7, #1075d9);
+}
+.homeGrid svg {
+  width: 27px;
+  height: 27px;
+}
+.homeGrid svg:last-child {
+  position: absolute;
+  right: -8px;
+  bottom: -8px;
+  width: 63px;
+  height: 63px;
+  opacity: 0.11;
+}
+.newsHead,
+.connect {
+  margin: 15px 0;
+  letter-spacing: 1px;
+  font-weight: 900;
+  background: #080910cc;
+  padding: 6px 15px;
+  border-radius: 14px;
+}
+.newsHead button {
+  min-height: 38px;
+  background: #13324f;
+  color: #badeff;
+  border: 0;
+  font-size: 12px;
+}
+#feed {
+  gap: 14px;
+  box-shadow: none;
+}
+#feed .card {
+  flex: 0 0 87%;
+  margin: 0;
+  scroll-snap-align: start;
+  min-height: 168px;
+}
+#feed a.card {
+  background:
+    linear-gradient(#0418383b, #051731 79%),
+    url(/ocean.webp) center 63% / cover;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 85px;
+}
+#feed a.card p {
+  color: #dce9fb;
+  font-size: 11px;
+  margin: 6px 0 0;
+}
+.connect {
+  background: #040409;
+  padding: 22px;
+  border-radius: 25px;
+}
+.connect h2 {
+  font: 400 16px var(--label);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.connect .action {
+  background: #091727;
+  color: #84d8ff;
+  border-color: #2b435c;
+  font-size: 13px;
+}
+.connect small {
+  margin-top: 21px;
+  color: #bdc1cd;
+}
+@media (max-width: 360px) {
+  .stats span {
+    padding: 9px;
+    gap: 5px;
+  }
+  .crewCard {
+    padding: 15px 12px;
+  }
+  .face {
+    width: 42px;
+    height: 42px;
+  }
+  .net {
+    padding: 4px 7px;
+  }
+  .adventure .bar {
+    gap: 7px;
+    padding: 13px 7px;
+  }
+  .adventure .bar > svg {
+    width: 33px;
+    height: 33px;
+  }
+}

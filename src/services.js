@@ -1,5 +1,5 @@
-import { $, esc, read, save, copy, toast } from "./ui";
-let history = read("chat", []),
+import { $, esc, read, save, copy, toast, link } from "./ui";
+let history,
   connected = "";
 async function request(mode, key, messages) {
   let r = await fetch("/api/service", {
@@ -8,6 +8,8 @@ async function request(mode, key, messages) {
     body: JSON.stringify({ mode, messages }),
     signal: AbortSignal.timeout(30000),
   });
+  if (!r.headers.get("content-type")?.includes("json"))
+    throw Error("Layanan tidak tersedia.");
   let data = await r.json();
   if (!r.ok) throw Error(data.error);
   return data;
@@ -44,10 +46,11 @@ async function news(id) {
       '<div class="card">Feed belum tersedia. <a target="_blank" rel="noopener" href="https://www.antaranews.com/tekno">Buka ANTARA ↗</a> <button id="retry' +
       id +
       '">Coba lagi</button></div>';
-    $("retry" + id).onclick = () => news(id);
+    el.querySelector("button").onclick = () => news(id);
   }
 }
 export async function services(id) {
+  history ??= read("chat", []);
   if (id === "news") {
     $(id).innerHTML = '<h1>News Center</h1><div id="rss"></div>';
     return news("rss");
@@ -80,6 +83,12 @@ export async function services(id) {
     '">' +
     (ai ? "Hapus riwayat" : "Putus sesi lokal") +
     "</button></div>";
+  $("state" + id).insertAdjacentHTML(
+    "afterend",
+    ai
+      ? link("https://xinai.my.id", "Buka XEN AI")
+      : link("https://t.me/BotFather", "Kelola di BotFather"),
+  );
   let state = $("state" + id),
     form = $("form" + id),
     btn = $("send" + id),
@@ -94,6 +103,7 @@ export async function services(id) {
         .join("");
       return;
     }
+    remove.hidden = !history.length;
     let [{ marked }, { default: purify }] = await Promise.all([
       import("marked"),
       import("dompurify"),
@@ -164,9 +174,9 @@ export async function services(id) {
         ? ai
           ? "Groq • Riwayat lokal. Pesan dikirim ke Groq."
           : "Telegram Bot API • Verifikasi identitas lewat getMe"
-        : "Belum dikonfigurasi. Pemilik perlu mengatur XEN_ACCESS_KEY dan " +
-          (ai ? "GROQ_API_KEY" : "TELEGRAM_BOT_TOKEN") +
-          " di Vercel.";
+        : ai
+          ? "Chat bawaan belum terhubung. Buka situs XEN AI untuk mulai ngobrol."
+          : "Verifikasi bot belum terhubung. Kamu bisa mengelola bot di BotFather resmi.";
     } catch {
       state.innerHTML = "Layanan tidak terjangkau. <button>Coba lagi</button>";
       state.querySelector("button").onclick = check;

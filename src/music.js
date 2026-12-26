@@ -21,7 +21,8 @@ export function initPlayer() {
   $("mini").innerHTML =
     '<button data-go="music" id="playing"></button>' +
     button("toggle", "Play", "Putar / jeda") +
-    button("skipTrack", "SkipForward", "Lagu berikutnya");
+    button("skipTrack", "SkipForward", "Lagu berikutnya") +
+    button("hideMini", "X", "Tutup pemutar mini");
   let a = $("audio"),
     ms = navigator.mediaSession;
   function state() {
@@ -29,7 +30,15 @@ export function initPlayer() {
       $(k).innerHTML = icon(a.paused ? "Play" : "Pause");
     $("disc").classList.toggle("spin", !a.paused);
   }
-  a.onplay = a.onpause = state;
+  $("hideMini").onclick = () => {
+    a.pause();
+    $("mini").hidden = true;
+  };
+  a.onplay = () => {
+    $("mini").hidden = false;
+    state();
+  };
+  a.onpause = state;
   a.onerror = () => toast("Format audio tidak didukung");
   function toggle() {
     if (!list.length) return $("files").click();

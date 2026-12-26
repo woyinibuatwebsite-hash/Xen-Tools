@@ -1,67 +1,57 @@
 <!doctype html>
 <html lang="id">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
-    <meta name="theme-color" content="#20577E" />
+    <meta name="theme-color" content="#07101d" />
     <meta
       name="description"
-      content="XEN APK, 36 alat praktis, pemutar musik dan catatan di perangkatmu."
+      content="Masuki dunia Xen-Apk. Jelajahi 7 modul dan 18 kategori dengan tema petualangan anime dan komik."
     />
-    <link rel="icon" href="/x.svg" />
+    <link rel="icon" href="/192.png" />
     <link rel="apple-touch-icon" href="/192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="preload" href="/sky.webp" as="image" />
-    <title>XEN APK • Ultimate 10.0</title>
+    <link rel="preload" href="/gate.webp" as="image" fetchpriority="high" />
+    <title>Xen-Apk • Ultimate 10.0</title>
+    <style>
+      body {
+        margin: 0;
+        background: #060910;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
   </head>
   <body>
-    <div id="intro" hidden>
-      <img src="/x.svg" alt="XEN APK" /><b>XEN SYSTEM INITIALIZING</b
-      ><progress max="2" value="1"></progress><button id="skip">Lewati</button>
+    <div id="entry"></div>
+    <div id="app" hidden>
+      <header></header>
+      <main>
+        <section id="home"></section>
+        <section id="menu" hidden></section>
+        <section id="device" hidden></section>
+        <section id="tools" hidden></section>
+        <section id="theme" hidden></section>
+        <section id="music" hidden></section>
+        <section id="news" hidden></section>
+        <section id="ai" hidden></section>
+        <section id="bot" hidden></section>
+        <section id="settings" hidden></section>
+        <section id="detail" hidden></section>
+      </main>
+      <div aria-hidden="true" class="mascot swing"></div>
+      <div aria-hidden="true" class="mascot stand"></div>
+      <aside id="mini" hidden></aside>
+      <nav aria-label="Navigasi utama"></nav>
     </div>
-    <header></header>
-    <main>
-      <section id="menu">
-        <div class="hero">
-          <div class="sky"></div>
-          <div class="spark"></div>
-          <div class="title">
-            <small id="hub">XEN SYSTEM HUB</small>
-            <h1>MENU UTAMA</h1>
-            <b>XEN Tools &amp; System Center</b>
-          </div>
-        </div>
-        <div class="clock card">
-          <div id="time"></div>
-          <div id="date"></div>
-          <footer id="checks"></footer>
-        </div>
-        <div class="slidehead">
-          <button id="prev" aria-label="Sebelumnya"></button><b id="counter"></b
-          ><button id="next" aria-label="Berikutnya"></button>
-        </div>
-        <div id="deck" tabindex="0" role="region" aria-label="7 modul"></div>
-        <div id="dots"></div>
-        <div class="quick"></div>
-      </section>
-      <section id="home" hidden></section>
-      <section id="ai" hidden></section>
-      <section id="music" hidden></section>
-      <section id="bot" hidden></section>
-      <section id="tools" hidden></section>
-      <section id="device" hidden></section>
-      <section id="news" hidden></section>
-      <section id="settings" hidden></section>
-      <section id="theme" hidden></section>
-    </main>
-    <aside id="mini" hidden></aside>
-    <nav></nav>
     <dialog id="modal"></dialog>
-    <div role="status" id="toast" hidden></div>
+    <div id="toast" role="status" hidden></div>
     <button id="update" hidden>Perbarui XEN</button>
+    <noscript>Aktifkan JavaScript untuk membuka Xen-Apk.</noscript>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
