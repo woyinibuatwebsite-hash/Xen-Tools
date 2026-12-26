@@ -1,1 +1,67 @@
-<!doctype html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XEN APK | Ultimate</title><style>:root{--accent:#40b6ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#194777,#071127 55%);color:#eef7ff;font:15px system-ui;min-height:100vh}header{padding:22px;display:flex;justify-content:space-between;align-items:center}header b{font-size:24px;letter-spacing:2px}header span,h1 em{color:var(--accent)}main{max-width:900px;margin:auto;padding:10px 18px 110px}.hero,.card{border:1px solid #31547a;border-radius:24px;background:linear-gradient(140deg,#153563,#0b1d38);padding:24px;margin-bottom:14px}.hero h1{font-size:clamp(36px,8vw,64px);margin:12px 0}.hero em{font-style:normal}p,small{color:#abc5df}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tile{padding:18px;border:1px solid #31547a;border-radius:18px;background:#11294a;cursor:pointer;text-align:left;color:white;font:inherit}.tile b{display:block;margin:10px 0}.tile .ico{font-size:28px}button.action{background:var(--accent);border:0;border-radius:12px;padding:12px 18px;font-weight:bold;cursor:pointer;color:#04172b}input,textarea{background:#07152b;color:white;border:1px solid #31547a;border-radius:10px;padding:12px;width:100%;margin:8px 0}textarea{min-height:125px}section[hidden]{display:none}nav{position:fixed;bottom:0;left:0;right:0;background:#08162af5;border-top:1px solid #31547a;display:flex;justify-content:space-around;padding:12px 4px max(14px,env(safe-area-inset-bottom))}nav button{background:none;border:0;color:#b2c7df;cursor:pointer}nav button.on{color:var(--accent)}nav button i{display:block;font-size:22px;font-style:normal}h2{margin:20px 0}#status{font-size:12px;border:1px solid #31547a;padding:8px;border-radius:30px}</style></head><body><header><b>XEN <span>APK</span></b><div id="status">● ONLINE</div></header><main><section id="home"><div class="hero"><small>WELCOME TO THE FUTURE</small><h1>XEN <em>ULTIMATE</em></h1><p>Dashboard tools futuristik, ringan, dan responsif untuk HP maupun PC.</p><button class="action" onclick="go('tools')">Explore Tools →</button></div><h2>Quick Access</h2><div class="grid"><button class="tile" onclick="go('tools')"><span class="ico">🛠️</span><b>Tools Gateway</b><small>Utility browser</small></button><button class="tile" onclick="go('menu')"><span class="ico">🎵</span><b>Music Studio</b><small>Audio lokal</small></button><button class="tile" onclick="go('device')"><span class="ico">📱</span><b>Device Center</b><small>Info perangkat</small></button><button class="tile" onclick="go('theme')"><span class="ico">🎨</span><b>Theme Lab</b><small>Ubah tema</small></button></div><div class="card"><h3>XEN News</h3><p>Selamat datang di XEN APK Ultimate Edition.</p></div></section><section id="menu" hidden><h2>🎵 Music Studio</h2><div class="card"><input type="file" id="music" accept="audio/*"><audio id="audio" controls style="width:100%"></audio></div><h2>📝 Quick Notes</h2><div class="card"><textarea id="notes" placeholder="Tulis catatan..."></textarea><button class="action" onclick="saveNotes()">Simpan</button></div></section><section id="device" hidden><h2>📱 Device Center</h2><div class="card"><p id="info"></p><button class="action" onclick="deviceInfo()">Refresh</button></div></section><section id="tools" hidden><h2>🛠️ Tools Gateway</h2><div class="card"><h3>Text Transformer</h3><textarea id="text" placeholder="Masukkan teks"></textarea><button class="action" onclick="changeText('upper')">UPPER</button> <button class="action" onclick="changeText('lower')">lower</button> <button class="action" onclick="changeText('reverse')">Reverse</button></div><div class="card"><h3>Base64 Encode / Decode</h3><textarea id="base" placeholder="Masukkan teks"></textarea><button class="action" onclick="convert(true)">Encode</button> <button class="action" onclick="convert(false)">Decode</button></div><div class="card"><h3>Random Number</h3><input id="min" type="number" value="1"><input id="max" type="number" value="100"><button class="action" onclick="randomNum()">Generate</button><h2 id="number"></h2></div></section><section id="theme" hidden><h2>🎨 Theme Lab</h2><div class="grid"><button class="tile" onclick="setTheme('#40b6ff')">🔵 Ocean Blue</button><button class="tile" onclick="setTheme('#b68cff')">🟣 Neon Purple</button><button class="tile" onclick="setTheme('#45e7aa')">🟢 Cyber Green</button><button class="tile" onclick="setTheme('#ff9c61')">🟠 Sunset Orange</button></div></section></main><nav><button class="on" data-tab="home" onclick="go('home')"><i>⌂</i>Beranda</button><button data-tab="menu" onclick="go('menu')"><i>♫</i>Menu</button><button data-tab="device" onclick="go('device')"><i>▣</i>Device</button><button data-tab="tools" onclick="go('tools')"><i>⚒</i>Tools</button><button data-tab="theme" onclick="go('theme')"><i>◈</i>Tema</button></nav><script>const $=id=>document.getElementById(id);function go(id){document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));scrollTo(0,0)}let musicUrl;$('music').onchange=e=>{let f=e.target.files[0];if(!f)return;if(musicUrl)URL.revokeObjectURL(musicUrl);musicUrl=URL.createObjectURL(f);$('audio').src=musicUrl};$('notes').value=localStorage.getItem('xen-notes')||'';function saveNotes(){localStorage.setItem('xen-notes',$('notes').value);alert('Catatan disimpan')}function deviceInfo(){$('info').textContent='Bahasa: '+navigator.language+' | Online: '+(navigator.onLine?'Ya':'Tidak')+' | Layar: '+screen.width+' × '+screen.height}deviceInfo();function changeText(t){let s=$('text').value;$('text').value=t==='upper'?s.toUpperCase():t==='lower'?s.toLowerCase():Array.from(s).reverse().join('')}function convert(enc){try{let s=$('base').value;$('base').value=enc?btoa(Array.from(new TextEncoder().encode(s),b=>String.fromCharCode(b)).join('')):new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))}catch{alert('Base64 tidak valid')}}function randomNum(){let a=Number($('min').value),b=Number($('max').value);if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||a>b||b-a>1e9){alert('Rentang tidak valid');return}$('number').textContent=Math.floor(Math.random()*(b-a+1))+a}function setTheme(c){document.documentElement.style.setProperty('--accent',c);localStorage.setItem('xen-theme',c)}setTheme(localStorage.getItem('xen-theme')||'#40b6ff')</script></body></html>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#20577E" />
+    <meta
+      name="description"
+      content="XEN APK, 36 alat praktis, pemutar musik dan catatan di perangkatmu."
+    />
+    <link rel="icon" href="/x.svg" />
+    <link rel="apple-touch-icon" href="/192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href="/sky.webp" as="image" />
+    <title>XEN APK • Ultimate 10.0</title>
+  </head>
+  <body>
+    <div id="intro" hidden>
+      <img src="/x.svg" alt="XEN APK" /><b>XEN SYSTEM INITIALIZING</b
+      ><progress max="2" value="1"></progress><button id="skip">Lewati</button>
+    </div>
+    <header></header>
+    <main>
+      <section id="menu">
+        <div class="hero">
+          <div class="sky"></div>
+          <div class="spark"></div>
+          <div class="title">
+            <small id="hub">XEN SYSTEM HUB</small>
+            <h1>MENU UTAMA</h1>
+            <b>XEN Tools &amp; System Center</b>
+          </div>
+        </div>
+        <div class="clock card">
+          <div id="time"></div>
+          <div id="date"></div>
+          <footer id="checks"></footer>
+        </div>
+        <div class="slidehead">
+          <button id="prev" aria-label="Sebelumnya"></button><b id="counter"></b
+          ><button id="next" aria-label="Berikutnya"></button>
+        </div>
+        <div id="deck" tabindex="0" role="region" aria-label="7 modul"></div>
+        <div id="dots"></div>
+        <div class="quick"></div>
+      </section>
+      <section id="home" hidden></section>
+      <section id="ai" hidden></section>
+      <section id="music" hidden></section>
+      <section id="bot" hidden></section>
+      <section id="tools" hidden></section>
+      <section id="device" hidden></section>
+      <section id="news" hidden></section>
+      <section id="settings" hidden></section>
+      <section id="theme" hidden></section>
+    </main>
+    <aside id="mini" hidden></aside>
+    <nav></nav>
+    <dialog id="modal"></dialog>
+    <div role="status" id="toast" hidden></div>
+    <button id="update" hidden>Perbarui XEN</button>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
