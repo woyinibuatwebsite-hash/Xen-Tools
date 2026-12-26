@@ -1,0 +1,281 @@
+.player-title,
+.library .split,
+.transport,
+.volume,
+.song {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.player-title {
+  margin: 0 0 13px;
+}
+.player-title h1 {
+  margin: 0;
+  font: 400 22px var(--label);
+  letter-spacing: 1px;
+}
+.player-title button {
+  background: var(--card);
+  padding: 0;
+  width: 44px;
+}
+.card.player {
+  padding: 0;
+  overflow: hidden;
+  color: white;
+  position: relative;
+  background: #061c3b;
+  box-shadow: 0 14px 35px #071e493f;
+}
+.album {
+  height: clamp(174px, 28svh, 295px);
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(180deg, #00153803, #00194152 74%, #061c3b),
+    url(/voyage.webp) center 62% / cover;
+}
+#disc {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  position: relative;
+  width: clamp(140px, 23svh, 250px);
+  aspect-ratio: 1;
+  background: repeating-radial-gradient(#040c19, #172c40 4px, #000817 5px)
+    center/cover;
+  box-shadow:
+    0 0 0 1px #a3d7ff55,
+    0 0 0 10px #00102656,
+    0 6px 28px #001024b3;
+}
+#disc:before,
+#disc:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    transparent,
+    #c1f6ff3b,
+    transparent,
+    transparent,
+    #ffebc637,
+    transparent
+  );
+}
+#disc:after {
+  inset: 27%;
+  background: #021631 url("/mark.webp") center/85% no-repeat;
+  border: 1px solid #aad8ff99;
+}
+#disc[style*="url"]:after {
+  inset: 46%;
+  background: #051129;
+  border: 4px solid #d6ecff;
+}
+.now {
+  text-align: center;
+  padding: 7px clamp(13px, 4vw, 24px) 15px;
+}
+#songinfo h2 {
+  font-weight: 900;
+  font-size: 20px;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#artist {
+  color: #9dceff;
+  font-size: 13px;
+  margin: 3px 0 0;
+}
+.scrub {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-items: start;
+  font-size: 11px;
+  color: #d3e8ff;
+  font-variant-numeric: tabular-nums;
+  margin: 4px 0 8px;
+}
+.scrub input {
+  grid-column: 1/-1;
+}
+.scrub span:last-child {
+  justify-self: end;
+}
+.player input {
+  min-height: 26px;
+  margin: 0;
+  accent-color: #71caff;
+  padding: 0;
+  cursor: pointer;
+}
+.transport {
+  max-width: 350px;
+  margin: auto;
+}
+.transport button {
+  padding: 0;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  border-color: transparent;
+  background: transparent;
+  color: #eef6ff;
+}
+#play {
+  width: 58px;
+  height: 58px;
+  background: #f9fcff;
+  color: #143862;
+  box-shadow: 0 0 22px #2697f257;
+}
+#play svg {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+.transport button[aria-pressed="true"] {
+  color: #83e6ff;
+  background: #13416b;
+}
+.volume {
+  font-size: 12px;
+  gap: 13px;
+  color: #b2d9fd;
+  margin: 8px auto 0;
+  max-width: 350px;
+}
+.volume input {
+  flex: 1;
+}
+.volume span {
+  min-width: 34px;
+}
+.library h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.library small {
+  font-weight: 600;
+  color: var(--muted);
+}
+#filterMusic {
+  margin: 15px 0 10px;
+}
+.song {
+  border-top: 1px solid var(--line);
+  gap: 7px;
+}
+.song button {
+  background: transparent;
+  min-width: 44px;
+  border: 0;
+  padding: 10px 1px;
+}
+.song button:first-child {
+  justify-content: start;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  gap: 12px;
+}
+.song button:first-child svg {
+  height: 39px;
+  width: 39px;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--soft);
+  color: var(--action);
+}
+.song.current button:first-child svg {
+  color: var(--cta);
+  background: var(--action);
+}
+.song span {
+  min-width: 0;
+}
+.song b,
+.song small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#playlist:has(> p) {
+  padding: 16px 0 3px;
+}
+#playlist > p {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+.comic #play {
+  background: var(--secondary);
+  border: var(--edge);
+  box-shadow: var(--shadow);
+}
+@media (max-height: 510px) and (min-width: 560px) {
+  .card.player {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    align-items: center;
+  }
+  .album {
+    height: 100%;
+    min-height: 190px;
+  }
+  #disc {
+    width: 80%;
+  }
+  .now {
+    padding: 14px;
+  }
+  .transport button {
+    width: 42px;
+  }
+  #play {
+    width: 48px;
+    height: 48px;
+  }
+}
+#entry #introOriginal,
+.themeSong {
+  padding: 8px 17px;
+  background: #13588d9c;
+  color: #e6f6ff;
+  border: 1px solid #bcdff577;
+  border-radius: 20px;
+  font-size: 13px;
+}
+#entry #introOriginal svg {
+  width: 15px;
+}
+#entry:has(#gateControls:not([hidden])) #introOriginal {
+  display: none;
+}
+.themeSong {
+  display: flex;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 14px;
+  margin-top: 13px;
+  background:
+    linear-gradient(90deg, #061634ea, #04133075),
+    url(/voyage.webp) center 63% / cover;
+}
+.themeSong > svg {
+  width: 32px;
+  height: 32px;
+  background: #ffffff21;
+  padding: 8px;
+  border-radius: 50%;
+}
+.themeSong small {
+  color: #b5d7fb;
+}

@@ -1,6 +1,6 @@
 import { $, icon, read, reduced, show, button } from "./ui";
 import { unlock } from "./profiles";
-export function intro(enter) {
+export function intro(enter, bindPlayer) {
   const entry = $("entry");
   let timer;
   function draw(stage, html) {
@@ -87,10 +87,10 @@ export function intro(enter) {
     if (reduced()) return music();
     draw(
       "sailing",
-      `<img class="flagship" alt="Xen-Apk" src="/mark.webp"><button id="lewat">Lewati ${icon("ChevronRight")}</button>`,
+      `<div class="dust"></div><div class="flagship"><h1>XEN APK</h1><span>✦ &nbsp; OCEAN ADVENTURE &nbsp; ✦</span></div><button id="lewat">Lewati ${icon("ChevronRight")}</button>`,
     );
     $("lewat").onclick = music;
-    timer = setTimeout(music, 1550);
+    timer = setTimeout(music, 2200);
   }
   function music() {
     draw(
@@ -98,18 +98,12 @@ export function intro(enter) {
       `<div class="banner"><small>✦ &nbsp; SELAMAT DATANG DI XEN &nbsp; ✦</small><h1>XEN MUSIC</h1></div>
     <div class="turntable"><div class="record"><img src="/mark.webp" alt=""></div><div class="needle"></div></div>
     <div class="trackstate">${icon("Headphones")} <span id="selected">XEN AUDIO · SIAP MEMUTAR</span></div>
-    <div class="foot"><button id="choose">${icon("FileAudio")} Pilih musik dari perangkat</button>
+    <button id="introOriginal">${icon("Play")} Layar Malam · XEN APK <small>0:32</small></button><div id="gateControls" hidden>${button("introBack", "SkipBack", "Sebelumnya")}${button("introPlay", "Play", "Putar")}${button("introNext", "SkipForward", "Berikutnya")}</div>
+    <div class="foot"><form id="gateQuery"><div class="query">${icon("Music2")}<input id="gateSearch" aria-label="Cari di lagu yang kamu pilih" placeholder="Cari judul lagu atau nama artis…" type="search"><button type="button" id="choose" aria-label="Tambah lagu dari perangkat">${icon("FolderOpen")}</button></div><button id="gateFind">${icon("Play")} CARI & PUTAR</button></form>
     <button id="launch" class="primary">${icon("LayoutGrid")} MASUK KE DASHBOARD</button>
     <button id="silence">LEWATI MUSIK</button></div>`,
     );
-    $("choose").onclick = () => $("files").click();
-    $("audio").addEventListener("play", () => {
-      if ($("selected")) $("selected").textContent = $("track").textContent;
-    });
-    $("audio").addEventListener("error", () => {
-      if ($("selected"))
-        $("selected").textContent = "Format tidak didukung. Pilih lagu lain.";
-    });
+    bindPlayer();
     $("silence").onclick = () => {
       $("audio").pause();
       done();

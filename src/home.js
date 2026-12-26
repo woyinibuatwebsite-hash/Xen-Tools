@@ -41,7 +41,7 @@ export function home() {
    )
    .join("")}</div>
  <div class="split newsHead">${icon("Newspaper")} BERITA TERKINI <button data-go="news">Semua →</button></div><div id="feed"></div>
- <div class="connect"><h2>${icon("Zap")} CONNECT WITH XEN</h2><div class="row">${link("https://github.com/woyinibuatwebsite-hash/Xen-Tools", "GitHub")}${link("https://xinai.my.id", "XEN AI")}</div><small>XEN APK • Ultimate 10.0</small></div>`;
+ <div class="connect"><h2>${icon("Zap")} CONNECT WITH XEN</h2><div class="row">${link("https://github.com/woyinibuatwebsite-hash/Xen-Tools", "GitHub")}${link("https://www.xinai.my.id/#ai", "XEN AI")}</div><small>XEN APK • Ultimate 10.0</small></div>`;
   let banner = document.querySelector(".billboard"),
     dots = [...document.querySelectorAll(".heroDots button")];
   function update() {

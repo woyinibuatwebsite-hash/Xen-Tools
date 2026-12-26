@@ -135,7 +135,7 @@ function go(id, push = true) {
   if (id === "theme") themes();
   if (id === "settings") settings(renderNav);
   if (id === "tools") tools();
-  if (["ai", "news", "bot"].includes(id)) services(id);
+  if (["ai", "chat", "news", "bot"].includes(id)) services(id);
   if (page === "detail") {
     if (categories.some((a) => a[0] === id))
       save(
@@ -192,7 +192,7 @@ setInterval(() => {
 }, 1000);
 document.body.classList.toggle("still", read("reduce", false));
 document.body.classList.toggle("noDust", !read("particles", true));
-initPlayer();
+const bindPlayer = initPlayer();
 intro(() => {
   started = true;
   apply();
@@ -202,7 +202,7 @@ intro(() => {
   );
   go(location.hash.slice(1), false);
   status();
-});
+}, bindPlayer);
 if ("serviceWorker" in navigator && !import.meta.env.DEV)
   navigator.serviceWorker
     .register("/sw.js", { updateViaCache: "none" })

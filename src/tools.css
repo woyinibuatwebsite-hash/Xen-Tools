@@ -381,3 +381,106 @@
     font-size: 14px;
   }
 }
+.finder {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  background: var(--soft);
+  border: var(--edge);
+  border-radius: 15px;
+  padding: 0 10px;
+  color: var(--action);
+  margin: 0 0 16px;
+}
+.finder input {
+  margin: 0;
+  min-width: 0;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  padding-left: 0;
+  font-size: 15px;
+}
+#work .picks article,
+.status-sample {
+  background:
+    linear-gradient(90deg, #041d3df2, #02224680),
+    url(/voyage.webp) center 62% / cover;
+  border-radius: 17px;
+  color: white;
+  margin-bottom: 12px;
+  padding: 16px;
+}
+.picks article:nth-child(2) {
+  background-image:
+    linear-gradient(90deg, #0d1537eb, #0b1b375c), url(/ocean.webp) !important;
+}
+#work .picks small,
+.status-sample small {
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #c4f4ff;
+}
+.picks b {
+  display: block;
+  font:
+    700 23px Rajdhani,
+    sans-serif;
+  margin: 3px 0 12px;
+}
+.picks button,
+.picks .action {
+  background: #f8fbff;
+  color: #08234b;
+  font-size: 13px;
+  padding: 6px 12px;
+}
+.fine {
+  font-size: 12px;
+}
+.status-sample p {
+  color: #fff;
+  margin: 14px 0 0 !important;
+  white-space: pre-wrap;
+}
+.totals > div {
+  background: var(--soft);
+  color: var(--muted);
+  padding: 12px;
+  border-radius: 14px;
+  font-size: 12px;
+}
+.totals b {
+  color: var(--ink);
+  display: block;
+  font-size: 14px;
+}
+#tour,
+.filepreview {
+  max-height: 42svh;
+  width: 100%;
+  background: #030d1a;
+  object-fit: contain;
+  border-radius: 15px;
+}
+#work .row button[disabled] {
+  cursor: default;
+}
+#work input::placeholder,
+#work textarea::placeholder {
+  font-weight: 600;
+}
+#work details {
+  border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  padding: 0 0 5px;
+}
+#work summary {
+  cursor: pointer;
+  padding: 14px 0;
+  font-weight: 800;
+}
+#work #tour {
+  max-height: 57svh;
+  background: #061a32;
+  object-fit: contain;
+}

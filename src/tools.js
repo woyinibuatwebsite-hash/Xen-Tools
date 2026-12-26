@@ -1,3 +1,4 @@
+import { topics } from "./help";
 import {
   $,
   icon,
@@ -50,7 +51,7 @@ export const categories = [
   ],
   ["latency", "Gauge", "Uji Koneksi", "Waktu respons XEN", "Test", "#e33435"],
   ["web", "Globe", "Web Tools", "Studio HTML dan CSS", "Web", "#00a3d5"],
-  ["ai", "BrainCircuit", "AI Tools", "Asisten · Chat", "Brain", "#326696"],
+  ["ai", "BrainCircuit", "AI Tools", "Prompt · Chat", "Brain", "#326696"],
   ["game", "Gamepad2", "Games", "Ocean Memory · Offline", "Play", "#774bee"],
   [
     "network",
@@ -85,7 +86,7 @@ export const categories = [
     "#235d92",
   ],
   ["quote", "Rocket", "Generator", "Quote · Kartu cerita", "Create", "#346893"],
-  ["stream", "Tv", "Stream", "Video dari perangkat", "Watch", "#1466a0"],
+  ["stream", "Tv", "Stream", "Tur Xen-Apk dan video lokal", "Watch", "#1466a0"],
   [
     "anime",
     "BookMarked",
@@ -110,7 +111,21 @@ export function tools() {
  <div class="card metrics"><span>ROLE<b>${profile() ? "LOKAL" : "TAMU"}</b></span><span>JUMLAH MENU<b>${categories.length} TOOLS</b></span><span>SESI<b>${online()}</b></span></div>
  <button class="stripe" data-go="wallet">${icon("Wallet")}<span>DOMPET XEN<small>Tabungan · ${rupiah(balance())}</small></span><strong>Buka →</strong></button>
  <div class="gateway"><div class="split"><div><h2>KATEGORI MENU</h2><p>Pilih kategori yang Anda butuhkan.</p></div><b>18 Modules</b></div>
- <div class="grid">${categories.map(([id, k, title, desc, badge, c], i) => `<button class="tool" style="--tint:${c};--idx:${i % 4}" data-go="${id}"><span class="square">${icon(k)}</span><em>${badge}</em><b>${title}</b><small>${desc}</small>${icon(k)}</button>`).join("")}</div></div>`;
+ <label class="finder">${icon("FileSearch")}<input type="search" id="findTool" aria-label="Cari alat" placeholder="Cari kategori…"></label>
+ <div class="grid">${categories.map(([id, k, title, desc, badge, c], i) => `<button class="tool" style="--tint:${c};--idx:${i % 4}" data-go="${id}"><span class="square">${icon(k)}</span><em>${badge}</em><b>${title}</b><small>${desc}</small>${icon(k)}</button>`).join("")}</div><p id="noTools" hidden>Kategori belum ditemukan. Coba kata lain.</p></div>`;
+  const tiles = [...$("tools").querySelectorAll(".tool")];
+  $("findTool").oninput = () => {
+    const q = $("findTool").value.trim().toLowerCase();
+    tiles.forEach(
+      (b, i) =>
+        (b.hidden = !categories[i]
+          .slice(0, 5)
+          .join(" ")
+          .toLowerCase()
+          .includes(q)),
+    );
+    $("noTools").hidden = tiles.some((b) => !b.hidden);
+  };
 }
 let release = () => {};
 export function leave() {
@@ -145,7 +160,17 @@ function form(html, action, fn, extra = "") {
   };
 }
 const val = (id) => $(id).value.trim();
-function log(key, row, empty = "Belum ada entri.") {
+const hints = {
+  social:
+    "Catat jumlah hari ini. Setelah dua catatan, selisih pengikut akan terlihat di sini.",
+  ledger:
+    "Pilih Masuk untuk menambah tabungan atau Keluar untuk mencatat pengeluaran.",
+  hosting: "Proyek yang kamu simpan bisa dibuka dari sini.",
+  gram: "Pilih Feed untuk menyimpan tulisan atau Story untuk menayangkannya selama 24 jam di browser ini.",
+  anime: "Pilih dari koleksi di atas atau masukkan judul sendiri.",
+  drama: "Simpan judul untuk menandai episode yang terakhir kamu tonton.",
+};
+function log(key, row, empty = hints[key]) {
   const box = document.createElement("div");
   $("work").append(box);
   function render() {
@@ -171,11 +196,27 @@ function log(key, row, empty = "Belum ada entri.") {
 }
 let goTo;
 function add(id, key, item) {
-  const items = [item, ...read(key, [])].slice(0, 300);
+  const old = read(key, []);
+  if (old.length >= 300)
+    return toast(
+      "Daftar penuh. Hapus entri yang tidak diperlukan sebelum menambah lagi.",
+    );
+  const items = [item, ...old];
   if (save(key, items)) detail(id, goTo);
 }
 function library(id) {
   const isDrama = id === "drama";
+  const picks = isDrama
+    ? [
+        ["Racket Boys", "81443941", "Bulu tangkis"],
+        ["Navillera", "81403966", "Balet"],
+      ]
+    : [
+        ["Haikyu!!", "80090673", "Voli"],
+        ["Pokémon Concierge", "81186864", "Petualangan"],
+      ];
+  const existing = read(id, []);
+
   form(
     field("Judul " + (isDrama ? "drama" : "anime"), "title") +
       field(
@@ -193,23 +234,59 @@ function library(id) {
     "Simpan tontonan",
     () => {
       if (!val("title")) throw Error("Isi judul.");
-      if (val("url") && !/^https:\/\//.test(val("url")))
-        throw Error("Gunakan HTTPS.");
+      if (val("url")) {
+        const u = new URL(val("url"));
+        if (u.protocol !== "https:" || u.username || u.password)
+          throw Error("Gunakan tautan HTTPS publik.");
+      }
       add(id, id, { name: val("title"), ep: +val("ep"), url: val("url") });
     },
+  );
+  $("work").insertAdjacentHTML(
+    "afterbegin",
+    `<h2>Pilihan ${isDrama ? "drama" : "anime"}</h2><div class="picks">${picks.map(([label, path, genre], i) => `<article><div><small>${genre}</small><b>${label}</b></div><div class="row">${link("https://www.netflix.com/id/title/" + path, "Netflix")}<button data-add-title="${i}">${existing.some((x) => x.name === label) ? "Lihat" : "Simpan"}</button></div></article>`).join("")}</div><p class="fine">Tontonan dibuka di Netflix sesuai wilayah dan langganan. Progres episode disimpan manual di sini.</p><h3>Koleksi pribadi</h3>`,
   );
   log(
     id,
     (x, i) =>
-      `<b>${esc(x.name)}</b><p>Episode ${x.ep}</p><button data-plus="${i}">+ Episode</button> ${x.url ? link(x.url, "Tonton") : ""}`,
+      `<b>${esc(x.name)}</b><p>Episode ${x.ep}</p><div class="row"><button data-minus="${i}" aria-label="Kurangi episode ${esc(x.name)}" ${!x.ep ? "disabled" : ""}>−</button><button data-plus="${i}">+ Episode</button> ${x.url ? link(x.url, "Tonton") : ""}</div>`,
   );
+  $("work")
+    .querySelectorAll("[data-add-title]")
+    .forEach(
+      (b) =>
+        (b.onclick = () => {
+          const [name, path] = picks[b.dataset.addTitle];
+          const i = existing.findIndex((it) => it.name === name);
+          if (i >= 0)
+            return $("work")
+              .querySelector('[data-plus="' + i + '"]')
+              .scrollIntoView({ block: "center" });
+          add(id, id, {
+            name,
+            ep: 0,
+            url: "https://www.netflix.com/id/title/" + path,
+          });
+          toast(name + " tersimpan");
+        }),
+    );
+  $("work")
+    .querySelectorAll("[data-minus]")
+    .forEach(
+      (b) =>
+        (b.onclick = () => {
+          const list = read(id, []);
+          list[b.dataset.minus].ep = Math.max(0, list[b.dataset.minus].ep - 1);
+          if (save(id, list)) library(id);
+        }),
+    );
   $("work")
     .querySelectorAll("[data-plus]")
     .forEach(
       (b) =>
         (b.onclick = () => {
           const a = read(id, []);
-          a[b.dataset.plus].ep++;
+          a[b.dataset.plus].ep = Math.min(100000, a[b.dataset.plus].ep + 1);
           save(id, a);
           library(id);
         }),
@@ -275,7 +352,7 @@ function cards() {
   form(
     area("Tulis kutipan", "quote", 125) +
       field("Nama penulis", "author").replace("100", "28") +
-      '<label>Latar<select id="wall"><option value="ocean">Laut</option><option value="sky">Petualang</option><option value="manga">Manga</option></select></label>',
+      '<label>Latar<select id="wall"><option value="ocean">Laut</option><option value="sky">Petualang</option><option value="manga">Manga</option><option value="voyage">Laut malam</option></select></label>',
     "Buat kartu",
     async (out) => {
       const q = val("quote"),
@@ -386,11 +463,15 @@ function run(id) {
       $("reset").onclick = () => tick(0);
       break;
     }
-    case "wallet":
+    case "wallet": {
+      const rows = read("ledger", []);
+      const sum = (sign) =>
+        rupiah(rows.reduce((n, x) => n + Math.max(0, x.amount * sign), 0));
       form(
         "<p>Saldo catatan lokal</p><h2>" +
           rupiah(balance()) +
-          '</h2><label>Jenis<select id="sign"><option value="1">Masuk</option><option value="-1">Keluar</option></select></label>' +
+          `</h2><div class="twins totals"><div>Masuk<b>${sum(1)}</b></div><div>Keluar<b>${sum(-1)}</b></div></div>` +
+          '<label>Jenis<select id="sign"><option value="1">Masuk</option><option value="-1">Keluar</option></select></label>' +
           field(
             "Nominal rupiah",
             "amount",
@@ -412,6 +493,7 @@ function run(id) {
           `<b>${rupiah(x.amount)}</b> · ${esc(x.note)}<small>${esc(x.date)}</small>`,
       );
       break;
+    }
     case "gram": {
       const saved = read("gram", []),
         live = saved.filter((x) => !x.expire || x.expire > Date.now());
@@ -453,7 +535,14 @@ function run(id) {
             throw Error("Gunakan URL HTTPS publik.");
           add(id, id, { url: url.href, name: val("project") });
         },
-        link("https://vercel.com/dashboard", "Dashboard Vercel"),
+        '<h3>Akses cepat</h3><div class="row">' +
+          link("https://vercel.com/dashboard", "Vercel") +
+          link(
+            "https://github.com/woyinibuatwebsite-hash/Xen-Tools",
+            "Repo XEN",
+          ) +
+          link("https://xen-apk-ultimate.vercel.app/", "Xen-Apk") +
+          "</div>",
       );
       log(id, (x) => link(x.url, esc(x.name)));
       break;
@@ -512,6 +601,37 @@ function run(id) {
         ) + '<div id="media"></div>',
       );
       let url;
+      if (id === "stream") {
+        $("media").innerHTML =
+          '<video id="tour" playsinline controls preload="none" poster="/voyage.webp" src="/tur-xen.mp4"></video><h3>Tur Xen-Apk</h3><p>Putar panduan singkat atau pilih video dari perangkatmu.</p>';
+        $("tour").onerror = () => {
+          if ($("tour"))
+            $("tour").parentElement.querySelector("p").textContent =
+              "Tur tidak dapat diputar di browser ini. Buka Pusat Guide untuk petunjuk tertulis.";
+        };
+        $("tour").onplay = () => $("audio").pause();
+      } else {
+        $("media").innerHTML =
+          '<h3>Contoh file dari aplikasi</h3><button id="fileExample">' +
+          icon("FileSearch") +
+          " Periksa poster kapal</button>";
+        $("fileExample").onclick = async (e) => {
+          const parent = e.currentTarget.parentElement;
+          try {
+            const r = await fetch("/voyage.webp");
+            if (!r.ok) throw Error();
+            const blob = await r.blob();
+            parent.innerHTML =
+              '<img class="filepreview" src="/voyage.webp" alt="Kapal saat malam"><b>voyage.webp</b><p>' +
+              esc(blob.type) +
+              " · " +
+              blob.size.toLocaleString("id-ID") +
+              " byte</p>";
+          } catch {
+            parent.textContent = "Tidak dapat membuka poster.";
+          }
+        };
+      }
       release = () => {
         if (url) URL.revokeObjectURL(url);
       };
@@ -586,6 +706,8 @@ function run(id) {
             ["manga", "Manga"],
             ["sky", "Petualang"],
             ["mark", "Logo XEN"],
+            ["voyage", "Layar Malam"],
+            ["gate", "Pintu XEN"],
           ]
             .map(
               ([asset, n]) =>
@@ -597,6 +719,11 @@ function run(id) {
       break;
     case "quote":
       cards();
+      $("quote").value = "Laut yang tenang pun pernah melewati badai.";
+      $("author").value = read("name", "XEN APK");
+      $("wall").value = "voyage";
+      $("quote").placeholder = "Ganti dengan kutipanmu";
+      $("run").requestSubmit();
       break;
     case "anime":
     case "drama":
@@ -614,7 +741,7 @@ function run(id) {
       break;
     case "pair":
       task(
-        "<p>Pakai menu Perangkat tertaut di WhatsApp untuk menghubungkan browser di komputer milikmu. Proses pemasangan berlangsung di WhatsApp Web.</p>" +
+        "<h2>Tautkan perangkatmu</h2><ol><li>Buka WhatsApp Web di komputer milikmu.</li><li>Di HP, buka WhatsApp dan pilih Perangkat tertaut.</li><li>Pilih Tautkan perangkat dan pindai kode di layar komputer langsung dari WhatsApp.</li></ol><p>Kelola sesi dari menu Perangkat tertaut di HP.</p>" +
           link("https://web.whatsapp.com/", "Buka WhatsApp Web"),
       );
       break;
@@ -626,21 +753,16 @@ function run(id) {
         () => copy(val("reaction") + " " + val("comment")),
       );
       break;
-    case "chat":
-      task(
-        "<p>Akses asisten lewat situs XEN AI.</p>" +
-          link("https://xinai.my.id", "Buka XEN AI"),
-      );
-      break;
     case "stats":
       task(
-        "<h3>Kategori terakhir dibuka</h3>" +
+        `<div class="twins totals"><div>Sesi terbaru<b>${read("sessions", []).length}</b></div><div>Kategori dicoba<b>${new Set(read("activity", []).map((x) => x.id)).size} / 18</b></div></div><h3>Aktivitas terbaru</h3>` +
           (read("activity", [])
             .map(
               (x) =>
                 `<p>${esc(categories.find((a) => a[0] === x.id)?.[2])} · ${esc(x.when)}</p>`,
             )
-            .join("") || "<p>Belum ada aktivitas.</p>") +
+            .join("") ||
+            "<p>Buka satu kategori untuk mulai mengisi riwayat.</p><button data-go=tools>Buka Tools</button>") +
           '<button data-go="session">Riwayat sesi</button>',
       );
       break;
@@ -650,6 +772,27 @@ function run(id) {
         id === "guide"
           ? '<h2>Mulai dari sini</h2><p>Di Menu, geser kartu atau pilih titik untuk pindah modul. Tekan kartu untuk membuka. Tab RAT memeriksa perangkat ini. Tools punya 18 kategori. Tema mengubah seluruh tampilan.</p><button data-go="menu">Jelajahi Menu</button>'
           : '<h2>Putar musik sambil menjelajah</h2><p>1. Buka Musik dan pilih file audio di HP.</p><p>2. Pilih beberapa lagu sekaligus untuk membuat playlist.</p><p>3. Pindah ke tab lain. Gunakan pemutar kecil di atas navigasi untuk menjeda atau ganti lagu.</p><button data-go="music">Buka Musik</button>',
+      );
+      $("work").insertAdjacentHTML(
+        "beforeend",
+        '<button class="primary wide" data-go="stream">' +
+          icon("Play") +
+          " Tonton tur Xen-Apk</button><h3>Petunjuk fitur</h3>" +
+          topics
+            .filter((x) => x[0] !== "guide")
+            .map(
+              ([route, name, , text]) =>
+                "<details><summary>" +
+                esc(name) +
+                "</summary><p>" +
+                esc(text) +
+                '</p><button data-go="' +
+                route +
+                '">Buka ' +
+                esc(name) +
+                "</button></details>",
+            )
+            .join(""),
       );
       break;
     default:
@@ -803,4 +946,102 @@ export function detail(id, go) {
             : "home",
     );
   run(id);
+  extras(id);
+}
+function extras(id) {
+  const box = $("work");
+  if (id === "unique") {
+    box.insertAdjacentHTML(
+      "afterbegin",
+      '<div class="row"><button id="crewNames">Contoh kru</button><button id="emptyNames">Kosongkan</button></div>',
+    );
+    $("crewNames").onclick = () => {
+      $("names").value = ["Nara", "Awan", "Samudra", "Senja", "Langit"].join(
+        "\n",
+      );
+    };
+    $("emptyNames").onclick = () => {
+      $("names").value = "";
+      $("output").replaceChildren();
+      $("names").focus();
+    };
+  }
+  if (id === "gram") {
+    box.insertAdjacentHTML(
+      "afterbegin",
+      '<div class="status-sample"><small>Pratinjau pribadi</small><b></b><p></p></div>',
+    );
+    box.querySelector(".status-sample b").textContent = read("name", "Tamu");
+    const preview = () =>
+      (box.querySelector(".status-sample p").textContent =
+        $("post").value.trim() || "Tulis momenmu hari ini…");
+    $("post").oninput = preview;
+    preview();
+  }
+  if (id === "web") {
+    $("run").insertAdjacentHTML(
+      "beforebegin",
+      '<div class="row"><button id="openWeb">Buka draf</button><button id="saveWeb">Simpan draf</button><button id="getWeb">Unduh HTML</button></div>',
+    );
+    $("openWeb").disabled = !read("webDraft", null);
+    $("saveWeb").onclick = () => {
+      if (save("webDraft", { html: $("html").value, css: $("css").value })) {
+        $("openWeb").disabled = false;
+        toast("Draf tersimpan");
+      }
+    };
+    $("openWeb").onclick = () => {
+      const data = read("webDraft", null);
+      if (!data) return;
+      $("html").value = data.html;
+      $("css").value = data.css;
+      $("run").requestSubmit();
+    };
+    $("getWeb").onclick = () => {
+      const source =
+        '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+        $("output").querySelector("iframe").srcdoc.split("<style>")[0] +
+        "<style>" +
+        $("css").value +
+        "</style></head><body>" +
+        $("html").value +
+        "</body></html>";
+      download(new Blob([source], { type: "text/html" }), "xen-studio.html");
+    };
+    $("run").requestSubmit();
+  }
+  if (id === "notes") {
+    $("note").placeholder = "Tulis catatan atau gunakan templat…";
+    box.insertAdjacentHTML(
+      "afterbegin",
+      '<div class="row"><button id="checklist">+ Daftar tugas</button><button id="journal">+ Jurnal</button></div>',
+    );
+    function append(value) {
+      $("note").value += ($("note").value ? "\n" : "") + value;
+      $("note").focus();
+    }
+    $("checklist").onclick = () => append("Tugas hari ini\n☐ \n☐ \n☐ ");
+    $("journal").onclick = () =>
+      append(
+        new Date().toLocaleDateString("id-ID") +
+          "\nHal yang aku pelajari\n\nRencana besok\n",
+      );
+  }
+  if (id === "contact") {
+    $("person").value = read("name", "");
+    $("person").placeholder = "Nama lengkap";
+    $("phone").placeholder = "Nomor milikmu";
+  }
+  if (id === "reaction") {
+    $("comment").value = "Keren! Ditunggu update berikutnya.";
+    $("run").insertAdjacentHTML(
+      "afterend",
+      '<div id="reactionText" class="result"></div>',
+    );
+    const update = () => {
+      $("reactionText").textContent = val("reaction") + " " + val("comment");
+    };
+    $("comment").oninput = $("reaction").onchange = update;
+    update();
+  }
 }

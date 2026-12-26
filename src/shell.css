@@ -266,39 +266,6 @@ nav [aria-current]:before {
 body:has(#mini:not([hidden])) main {
   padding-bottom: calc(var(--bottom) + 98px);
 }
-.player {
-  text-align: center;
-}
-.player audio {
-  width: 100%;
-}
-.player .row {
-  justify-content: center;
-  gap: 4px;
-}
-.player .row button {
-  padding: 8px;
-  min-width: 44px;
-}
-#disc {
-  margin: 12px auto;
-  width: min(50vw, 220px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: repeating-radial-gradient(#14283c, #05111f 5px, #365576 6px)
-    center/cover;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 6px 30px #186cb063;
-}
-#disc:after {
-  content: "";
-  width: 18%;
-  aspect-ratio: 1;
-  background: var(--cyan);
-  border: 6px solid white;
-  border-radius: 50%;
-}
 .spin {
   animation: rotate 7s linear infinite;
 }
@@ -309,11 +276,6 @@ body:has(#mini:not([hidden])) main {
   z-index: 24;
   overflow: auto;
   padding: 30px max(14px, calc((100% - 570px) / 2));
-}
-#playlist button {
-  display: block;
-  width: 100%;
-  margin: 5px auto;
 }
 @media (max-width: 364px) {
   header {

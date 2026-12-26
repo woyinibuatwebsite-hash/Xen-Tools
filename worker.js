@@ -61,10 +61,30 @@ self.onfetch = (e) => {
     (async () => {
       const c = await caches.open(key);
       const hit = await c.match(path);
-      if (hit) return hit;
-      const fresh = await fetch(path);
-      if (fresh.ok) await c.put(path, fresh.clone());
-      return fresh;
+      const file = hit || (await fetch(path));
+      if (!hit && file.ok) await c.put(path, file.clone());
+      const range = e.request.headers.get("Range");
+      if (!range || !file.ok || !/\.(mp3|mp4)$/.test(path)) return file;
+      const m = /^bytes=(\d*)-(\d*)$/i.exec(range);
+      if (!m || !(m[1] || m[2])) return file;
+      const data = await file.blob();
+      const start = m[1] ? Number(m[1]) : Math.max(0, data.size - Number(m[2]));
+      const end =
+        m[1] && m[2] ? Math.min(Number(m[2]), data.size - 1) : data.size - 1;
+      if (start > end)
+        return new Response(null, {
+          status: 416,
+          headers: { "Content-Range": "bytes */" + data.size },
+        });
+      return new Response(data.slice(start, end + 1, data.type), {
+        status: 206,
+        headers: {
+          "Accept-Ranges": "bytes",
+          "Content-Type": data.type,
+          "Content-Length": String(end - start + 1),
+          "Content-Range": "bytes " + start + "-" + end + "/" + data.size,
+        },
+      });
     })(),
   );
 };
