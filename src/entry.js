@@ -1,5 +1,5 @@
 import { $, icon, read, reduced, show, button } from "./ui";
-import { unlock } from "./profiles";
+import { unlock, fingerprint } from "./profiles";
 export function intro(enter, bindPlayer) {
   const entry = $("entry");
   let timer;
@@ -50,6 +50,7 @@ export function intro(enter, bindPlayer) {
   <button class="primary" id="submit">${icon("ArrowRight")} ${create ? "BUAT & MASUK" : "ENTER WORLD"}</button></form>
   <div class="rule">ATAU LANJUT DENGAN</div>
   <div class="twins"><button id="swap">${icon(create ? "KeyRound" : "UserPlus")} ${create ? "Masuk" : "Buat profil"}</button><button id="guest">${icon("Ship")} Tamu</button></div>
+  ${create ? "" : '<button type="button" class="biometric" id="biometric">' + icon("Fingerprint") + " Sidik jari / Passkey</button>"}
   <button id="assist">${icon("Headset")} Bantuan masuk</button></article>`,
     );
     $("uname").value = name;
@@ -69,19 +70,28 @@ export function intro(enter, bindPlayer) {
         reveal ? "Sembunyikan sandi" : "Lihat sandi",
       );
     };
-    $("login").onsubmit = async (e) => {
+    if ($("biometric")) $("biometric").onclick = (e) => loginAction(e, true);
+    $("login").onsubmit = (e) => loginAction(e, false);
+    async function loginAction(e, useKey) {
       e.preventDefault();
       let buttons = [...entry.querySelectorAll("button")];
       buttons.forEach((b) => (b.disabled = true));
       $("error").textContent = "Membuka profil…";
       try {
-        await unlock($("uname").value, $("pwd").value, create);
+        if (useKey) {
+          if (!$("uname").reportValidity())
+            throw Error("Isi username profil lokal.");
+          await fingerprint($("uname").value);
+        } else await unlock($("uname").value, $("pwd").value, create);
         welcome();
       } catch (err) {
-        $("error").textContent = err.message;
+        $("error").textContent =
+          useKey && err.name !== "Error"
+            ? "Verifikasi gagal atau dibatalkan. Gunakan sandi."
+            : err.message;
         buttons.forEach((b) => (b.disabled = false));
       }
-    };
+    }
   }
   function welcome() {
     if (reduced()) return music();

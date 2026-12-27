@@ -33,3 +33,9 @@ Simpan kredensial penyedia di server. Tambahkan autentikasi multi-pengguna dan p
 ## Uji browser
 
 Setelah build, gunakan Python dengan Playwright dan Chromium terpasang, lalu jalankan `python tests/smoke.py`. Variabel CHROME_PATH dapat menunjuk binary Chromium lokal. Tes memakai respons API contoh, berkas audio senyap dan video sintetis lokal. Periksa layanan produksi secara terpisah.
+
+## Passkey dan cadangan
+
+Untuk membuka profil lokal dengan verifikasi perangkat, pilih Profil → Aktifkan sidik jari. Masukkan sandi lokal lalu selesaikan pembuatan dan verifikasi passkey. Saat masuk kembali, isi username lokal dan pilih Sidik jari / Passkey. Browser serta autentikator harus mendukung WebAuthn PRF pada HTTPS. Kunci AES profil dibungkus dengan AES-KW menggunakan keluaran PRF. Binding hanya tersimpan di browser asal. Simpan sandi lokal untuk pemulihan. Putuskan passkey lokal menghapus binding, bukan entri pengelola passkey sistem.
+
+Jalankan supabase/migrations/202612270001_xen_apk.sql di proyek yang dipilih. Gunakan Supabase Auth dengan email dan sandi. Atur VITE_SUPABASE_URL dan VITE_SUPABASE_PUBLISHABLE_KEY (sb_publishable_...) sebelum build. Tanpa keduanya, mode lokal tetap aktif. Jangan gunakan service role. Setiap akun punya satu cadangan manual terenkripsi. Pemulihan lewat Profil termasuk mode tamu memerlukan sandi asli profil dan nama lokal yang belum dipakai. Media perangkat dan binding passkey tidak dicadangkan.

@@ -18,6 +18,7 @@
     "@fontsource/nunito-sans": "^6.0.0",
     "@fontsource/rajdhani": "^6.0.0",
     "@fontsource/rye": "^6.0.0",
+    "@supabase/supabase-js": "^2.121.0",
     "dompurify": "^3.5.2",
     "jsmediatags": "^3.9.7",
     "lucide": "^0.468.0",

@@ -2,6 +2,7 @@ import { profile, remember } from "./profiles";
 import {
   createElement,
   Menu,
+  Fingerprint,
   Zap,
   Headphones,
   User,
@@ -113,6 +114,7 @@ import {
 } from "lucide";
 const icons = {
   Menu,
+  Fingerprint,
   Zap,
   Headphones,
   User,

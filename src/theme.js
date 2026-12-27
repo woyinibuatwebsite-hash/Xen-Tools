@@ -1,3 +1,5 @@
+import { cloud } from "./cloud";
+import { account } from "./account";
 import {
   $,
   read,
@@ -162,9 +164,11 @@ export function settings(refresh) {
  <label>Avatar<select id="avatar">${["⚓", "🧭", "🏴‍☠️", "🐳", "🌊", "🌴"].map((x) => `<option value="${x}">${x === "⚓" ? "Logo XEN" : x}</option>`).join("")}</select></label>
  <label>Bahasa navigasi dan tanggal<select id="lang"><option value="id">Indonesia</option><option value="en">English</option></select></label>
  <button class="primary">Simpan profil</button></form></div>
- ${controls()}<div class="card"><h3>Data aplikasi</h3><div class="row"><button data-go="notes">Catatan</button><button id="export">Ekspor TXT</button></div>
+ <div class="card" id="account"></div><div class="card" id="cloud"></div>${controls()}<div class="card"><h3>Data aplikasi</h3><div class="row"><button data-go="notes">Catatan</button><button id="export">Ekspor TXT</button></div>
  <label>Impor catatan TXT<input type="file" id="import" accept=".txt"></label>
  <div class="row"><button id="clear">Bersihkan cache</button><button id="resetPrefs">Reset preferensi</button><button data-act="logout">${icon("LogOut")} Keluar</button></div></div><p>XEN APK Ultimate 10.0 · PWA lokal</p>`;
+  account();
+  cloud();
   $("avatar").value = read("avatar", "⚓");
   $("lang").value = read("lang", "id");
   $("prefs").onsubmit = (e) => {

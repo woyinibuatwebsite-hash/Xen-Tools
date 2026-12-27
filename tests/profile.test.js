@@ -1,6 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { unlock, remember, profile, finishWrites } from "../src/profiles.js";
+import {
+  unlock,
+  remember,
+  profile,
+  finishWrites,
+  backup,
+  restore,
+} from "../src/profiles.js";
 test("Local profile separates guest data and restores the latest encrypted writes", async (t) => {
   const db = new Map();
   const previous = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
@@ -28,5 +35,11 @@ test("Local profile separates guest data and restores the latest encrypted write
   await unlock("Other", "second-test", true);
   assert.equal(profile().values.notes, undefined);
   await unlock("NEW", "first-test", false);
+  assert.equal(profile().values.notes, "unique-note-value 🌊");
+  const vault = await backup();
+  await assert.rejects(restore("Copy", "wrong", vault));
+  await assert.rejects(restore("New", "first-test", vault));
+  await restore("Copy", "first-test", vault);
+  await unlock("Copy", "first-test", false);
   assert.equal(profile().values.notes, "unique-note-value 🌊");
 });
